@@ -95,7 +95,7 @@ No database. Static data only:
   - ✔ Elevation and azimuth are within 0.5° of the NOAA calculator at 3 Danville times (sunrise, noon, an hour before sunset).
   - ✔ The label shows Danville time in another timezone (tested with TZ override).
   - ✔ The slider stays put until "Back to now", and a reload goes live.
-- **M1 — Room-wall 2D study + CSS layer (by Dec 15):** blinds and a plant on a wall, built in CSS and in GLSL, with the toggle, frame time, knobs, "How it works" and `docs/room-wall.md`. Also the CSS sunlight layer package, wired behind content on erictweng.com.
+- **M1 — Room-wall 2D study + CSS layer (by Dec 15):** blinds and a plant on a wall, built in CSS and in GLSL, with the toggle, frame time, knobs, "How it works" and `docs/room-wall.md`. Also the CSS sunlight layer package, wired behind content on erictweng.com. (Renamed in the UI to "Window light"; URL kept.)
   - ✔ Both versions match the sun at 4 set times (side-by-side screenshots).
   - ✔ Frame-time budget met on iPhone and desktop.
   - ✔ The host page's text contrast is unchanged and clicks pass through.
@@ -122,10 +122,10 @@ No database. Static data only:
 - Own repo; "spaces" on erictweng.com; modules reused — Eric
 - The sun follows Danville, CA's real sun on Danville's real time, with a label — Eric
 - Slider stays until "Back to now"; reload resets — Eric
-- First 2D scene = Eric's room wall with blinds and a plant — Eric
+- First 2D scene = a wall with window blinds (props later removed: lighting only) — Eric
 - Core = plain TS + three.js + GLSL, with a thin R3F wrapper for the Room portfolio (not the golf world) — Eric
 - CSS sunlight layer for any DOM site, placed behind content with pointer-events off — Eric
-- 3D studies light a stand-in room until the real room exists — Eric
+- 3D studies light a bare test room until the real room exists — Eric
 - Study page = full-screen demo + slider + toggle + knobs + collapsible "How it works" — Eric
 - Phone budget: 60 fps on iPhone, 30 floor on Android, auto step-down, still frame for reduced motion — Eric
 - Soft targets: shell + first study by Dec 15, all 3D by mid-January — Eric
@@ -135,7 +135,8 @@ No database. Static data only:
 - v1 = 5 studies — Eric
 - Public repo with `docs/<study>.md` mental-model notes — Eric
 - Stay on https://light-lab-tan.vercel.app; no `lab.erictweng.com` (2026-12-01) — Eric
-- Room-wall scene = a wooden table plus our own code-drawn assets with an urban look, instead of photos of his room (2026-12-01) — Eric
+- ~~Room-wall scene = wooden table + own urban assets~~ superseded: **the lab is lighting only, no drawn assets** (2026-12-01). 2D = a bare wall with window grid, blinds and leaf shadows. 3D = a bare matte room with three grey test primitives — Eric
+- Grey test primitives (sphere, cube, cylinder) kept in 3D as light receivers so shadows/AO have something to land on — Decided by agent (lighting test convention; easy to remove)
 - The sunlight layer blends screen on dark pages and multiply on light pages, with the background change capped at 0.12 so text stays AA — Decided by agent (erictweng.com is black, where multiply would do nothing)
 - No WebGL → CSS version; pause when hidden; moonlight at night — Decided by agent (no objection)
 - Non-goals list — Decided by agent (no objection)

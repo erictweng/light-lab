@@ -13,11 +13,11 @@ describe('room-wall rig', () => {
     const shut = rig(pos(20, 225), L, { ...DEFAULT_KNOBS, tilt: 80 });
     expect(shut.slats.duty).toBeGreaterThan(open.slats.duty);
   });
-  it('blur = distance: a plant further from the wall casts a softer, bigger shadow', () => {
-    const near = rig(pos(20, 225), L, { ...DEFAULT_KNOBS, plantGap: 2 });
-    const far = rig(pos(20, 225), L, { ...DEFAULT_KNOBS, plantGap: 60 });
-    expect(far.plantShadow.blur).toBeGreaterThan(near.plantShadow.blur);
-    expect(far.plantShadow.scale).toBeGreaterThan(near.plantShadow.scale);
+  it('blur = distance: a farther tree gives softer, smaller leaf shadows', () => {
+    const near = rig(pos(20, 225), L, { ...DEFAULT_KNOBS, treeDist: 2 });
+    const far = rig(pos(20, 225), L, { ...DEFAULT_KNOBS, treeDist: 20 });
+    expect(far.leaves[0].blur).toBeGreaterThan(near.leaves[0].blur);
+    expect(far.leaves[0].rx).toBeLessThan(near.leaves[0].rx);
   });
   it('higher sun → patch lower on the wall and squashed', () => {
     const low = rig(pos(5, 225), L, DEFAULT_KNOBS);
@@ -42,11 +42,5 @@ describe('room-wall rig', () => {
     const l = { x: 0, y: 0, rx: 1, ry: 1, rot: 0, blur: 0, dur: 4, phase: 0, amp: 10 };
     expect(sway(l, 0)[0]).toBeCloseTo(0);
     expect(sway(l, 2)[0]).toBeCloseTo(10);
-  });
-  it('phone layout keeps the plant above the table and on screen', () => {
-    const P = layout(390, 844);
-    expect(P.plant.top).toBeGreaterThan(0);
-    expect(P.plant.left + P.plant.width).toBeLessThan(390);
-    expect(P.books.left + P.books.width).toBeLessThan(390);
   });
 });

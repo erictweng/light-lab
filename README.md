@@ -1,8 +1,8 @@
 # Light Lab
 
-Small light studies, lit by the real sun over Danville, CA. Each study is a live demo, a "how it works" page and a module other sites can import.
+Small light studies, lit by the real sun over Danville, CA. Lighting only: no props or drawn assets. Each study is a live demo, a "how it works" page and a module other sites can import.
 
-Live: https://light-lab-tan.vercel.app · room wall: `/studies/room-wall/` · drop-in layer: `/sunlight/`. Spec: [SPEC.md](SPEC.md).
+Live: https://light-lab-tan.vercel.app · window light: `/studies/room-wall/` · sun: `/studies/sun/` · drop-in layer: `/sunlight/`. Spec: [SPEC.md](SPEC.md).
 
 ```bash
 npm install

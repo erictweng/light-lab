@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A 3D city room where Danville's real sun drives the sky, the shadows and the fog together." />
+    <meta name="description" content="A bare 3D room where Danville's real sun drives the sky, the shadows and the fog together." />
     <title>Sun · Light Lab</title>
   </head>
   <body class="rw-body">
@@ -30,8 +30,9 @@
         <summary>How it works</summary>
         <p><b>One sun, every value.</b> One object, <code>SunRig</code>, takes the time and sets everything together: the sun light's direction, colour and strength, the sky dome, the blue/amber fill light, the fog colour and density, and the exposure. They can't drift apart because nothing else touches them.</p>
         <p><b>Direction is real.</b> NOAA's equations give the sun's height and compass direction over Danville. The room is turned so its window faces south-west, so the light through the window lands where it would in a real south-west room. Turn on the sun path and <i>Look out the window</i>: the dashed arc is today's sun over Danville, and the dot is the time on the slider.</p>
-        <p><b>Colour comes from the air.</b> Low sun crosses more atmosphere, so blue scatters out and the light goes amber. The sky dome uses a physical scattering model (Preetham). <i>Haze</i> adds particles: a whiter sky, thicker fog on the skyline, and a weaker sun.</p>
-        <p><b>Shadows are a depth photo from the sun.</b> A shadow map renders the scene from the sun's point of view; anything farther than what the sun "sees" is in shadow. The blinds, the window grid, the plant and the street tree all cast real shadows. If frames run slow, the shadow map drops 2048 → 1024 → 512 px.</p>
+        <p><b>Colour comes from the air.</b> Low sun crosses more atmosphere, so blue scatters out and the light goes amber. The sky dome uses a physical scattering model (Preetham). <i>Haze</i> adds particles: a whiter sky, thicker air and a weaker sun.</p>
+        <p><b>Shadows are a depth photo from the sun.</b> A shadow map renders the scene from the sun's point of view; anything farther than what the sun "sees" is in shadow. The window grid, the blinds and the three grey test shapes cast real shadows. If frames run slow, the shadow map drops 2048 → 1024 → 512 px.</p>
+        <p><b>Nothing but light.</b> The room is matte off-white and grey, with no textures or props, so every bit of colour you see comes from the sun, the sky or the night.</p>
         <p><b>Night</b> swaps to a dim blue moon light from the south-east and raises the exposure, like eyes adjusting.</p>
         <p>The same scene through React Three Fiber: <a href="/studies/sun/r3f.html">r3f.html</a>. The full write-up is <code>docs/sun.md</code>.</p>
       </details>

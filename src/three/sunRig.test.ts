@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { DANVILLE } from '../lib/danville';
 import { sunPosition } from '../lib/sun';
 import { skyDirection, SunRig, sunPathPoints } from './sunRig';
-import { WINDOW_AZIMUTH } from './standInRoom';
+import { WINDOW_AZIMUTH } from './lightRoom';
 
 describe('SunRig', () => {
   it('skyDirection: +X east, -Z north, +Y up', () => {
@@ -33,7 +33,7 @@ describe('SunRig', () => {
     const late = rig.sun.color.clone();
     expect(late.b / late.r).toBeLessThan(noon.b / noon.r);
     rig.update(new Date('2026-12-02T06:00:00Z'), { haze: 0.3 }); // 10 PM
-    expect(rig.sun.intensity).toBeLessThan(0.5);
+    expect(rig.sun.intensity).toBeLessThan(1); // moon: a fraction of the ~4 daytime sun
     expect(rig.sun.color.b).toBeGreaterThan(rig.sun.color.r);
   });
 

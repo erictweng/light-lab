@@ -4,13 +4,11 @@ import './studies/roomWall/roomWall.css';
 import { LabClock, startTicker } from './lib/clock';
 import { FrameMeter } from './lib/frameMeter';
 import { mountSunControls } from './ui/sunControls';
-import { buildStandInRoom } from './three/standInRoom';
+import { buildLightRoom } from './three/lightRoom';
 import { SunPath } from './three/sunPath';
 import { SunRig } from './three/sunRig';
 
 const qs = new URLSearchParams(location.search);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const still = () => qs.has('still') || reduced.matches;
 
 const clock = new LabClock();
 const at = qs.get('at')?.match(/^(\d{1,2}):(\d{2})$/);
@@ -29,7 +27,7 @@ const dpr = () => Math.min(devicePixelRatio || 1, 2);
 renderer.setPixelRatio(dpr());
 
 const scene = new THREE.Scene();
-const room = buildStandInRoom();
+const room = buildLightRoom();
 scene.add(room.group);
 const rig = new SunRig();
 rig.focus.copy(room.center);
@@ -67,18 +65,16 @@ function update() {
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
-  // Phones in portrait: widen the view so the window and the desk both fit.
+  // Phones in portrait: widen the view so the window and the room both fit.
   const fov = knobs.view ? room.windowView.fov : room.camera.fov;
   camera.fov = camera.aspect < 0.8 ? fov + 16 : fov;
   camera.updateProjectionMatrix();
 }
 
 let last = performance.now();
-const t0 = last;
 function frame(now: number) {
   meter.push(now - last, now);
   last = now;
-  room.tick(still() || meter.tier >= 2 ? 0 : (now - t0) / 1000);
   renderer.render(scene, camera);
   meterEl.textContent = `three.js · ${meter.avg.toFixed(1)} ms (${Math.round(1000 / meter.avg)} fps) · shadows ${rig.sun.shadow.mapSize.x}px${meter.tier ? ` · quality −${meter.tier}` : ''}`;
   requestAnimationFrame(frame);

@@ -2,7 +2,7 @@ import { css, MAX_LEAVES, type Layout, type Rig } from './rig';
 
 /**
  * CSS renderer: the light layer is plain DOM. A patch div in the light colour,
- * shade-coloured slats, window bars, leaf blobs and a plant-shaped mask on top,
+ * shade-coloured slats, window bars and leaf blobs on top,
  * each with its own blur(). The whole layer multiplies onto the wall.
  */
 /** The renderer's own styles, injected once, so the same code works inside any host page. */
@@ -15,7 +15,6 @@ const STYLE = `
 @keyframes rwc-sway{0%,100%{translate:0 0}50%{translate:var(--ax) var(--ay)}}
 .rwc-still .rwc-leaf{animation-play-state:paused!important}
 @media (prefers-reduced-motion: reduce){.rwc-leaf{animation-play-state:paused!important}}
-.rwc-plant{position:absolute;transform-origin:50% 100%;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 `;
 function injectStyle() {
   if (document.getElementById('rwc-style')) return;
@@ -31,11 +30,10 @@ export class CssLight {
   private bars: HTMLDivElement[];
   private leafHost: HTMLDivElement;
   private leaves: HTMLDivElement[] = [];
-  private plant: HTMLDivElement | null = null;
   private leafKey = '';
   quality = 0;
 
-  constructor(private host: HTMLElement, plantUrl?: string) {
+  constructor(private host: HTMLElement) {
     injectStyle();
     host.innerHTML = '';
     this.patch = el('div', 'rwc-patch');
@@ -44,18 +42,13 @@ export class CssLight {
     this.leafHost = el('div', 'rwc-leaves');
     this.patch.append(this.slats, ...this.bars, this.leafHost);
     host.append(this.patch);
-    if (plantUrl) {
-      this.plant = el('div', 'rwc-plant');
-      this.plant.style.maskImage = this.plant.style.webkitMaskImage = `url("${plantUrl}")`;
-      host.append(this.plant);
-    }
   }
 
   set visible(v: boolean) {
     this.host.hidden = !v;
   }
 
-  render(r: Rig, L: Layout): void {
+  render(r: Rig, _L?: Layout): void {
     const shade = css(r.shade);
     this.host.style.background = shade;
     const p = r.patch;
@@ -109,18 +102,6 @@ export class CssLight {
       d.style.animationPlayState = this.quality >= 2 ? 'paused' : '';
     }
 
-    if (!this.plant) return;
-    const pl = L.plant;
-    const sh = r.plantShadow;
-    Object.assign(this.plant.style, {
-      left: `${pl.left}px`,
-      top: `${pl.top}px`,
-      width: `${pl.width}px`,
-      height: `${pl.height}px`,
-      background: shade,
-      transform: `translate(${sh.dx}px, ${sh.dy}px) scale(${sh.scale})`,
-      filter: `blur(${sh.blur}px)`,
-    });
   }
 }
 

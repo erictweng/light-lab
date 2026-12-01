@@ -14,7 +14,6 @@ uniform vec2 uRes; uniform float uScale;
 uniform vec3 uShade; uniform vec3 uPatch;
 uniform vec4 uP; uniform vec3 uP2; uniform float uBar; uniform vec2 uSlat;
 uniform int uLeafN; uniform vec4 uLeafA[${MAX_LEAVES}]; uniform vec4 uLeafB[${MAX_LEAVES}];
-uniform vec4 uPlantRect; uniform vec4 uPlantSh; uniform float uTexPerPx; uniform sampler2D uPlant;
 out vec4 o;
 
 // CSS blur() is a Gaussian. Blurring a band of half-width hw gives exactly
@@ -58,15 +57,6 @@ void main(){
     lit *= 1.0 - Phi(-dist / sqrt(B.y * B.y + s * s));
   }
 
-  // The plant's own silhouette, shifted/scaled by the sun, blurred by its gap to the wall.
-  vec2 O = vec2(uPlantRect.x + uPlantRect.z * 0.5, uPlantRect.y + uPlantRect.w);
-  vec2 pp = O + (P - O - uPlantSh.xy) / uPlantSh.z;
-  vec2 uv = (pp - uPlantRect.xy) / uPlantRect.zw;
-  if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThanEqual(uv, vec2(1.0)))) {
-    float lod = log2(max(1.0, uPlantSh.w * 2.0 * uTexPerPx));
-    lit *= 1.0 - textureLod(uPlant, uv, lod).a;
-  }
-
   o = vec4(mix(uShade, uPatch, lit), 1.0);
 }`;
 
@@ -75,12 +65,10 @@ export class GlLight {
   private gl!: WebGL2RenderingContext;
   private prog!: WebGLProgram;
   private u: Record<string, WebGLUniformLocation | null> = {};
-  private tex: WebGLTexture | null = null;
-  private texW = 1;
   quality = 0;
   lost = false;
 
-  constructor(private canvas: HTMLCanvasElement, plantUrl: string) {
+  constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: false, antialias: false });
     this.ok = !!gl;
     if (!gl) return;
@@ -91,12 +79,12 @@ export class GlLight {
     });
     canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false;
-      this.init(plantUrl);
+      this.init();
     });
-    this.init(plantUrl);
+    this.init();
   }
 
-  private init(plantUrl: string) {
+  private init() {
     const gl = this.gl;
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -118,28 +106,9 @@ export class GlLight {
     const loc = gl.getAttribLocation(p, 'a');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uRes', 'uScale', 'uShade', 'uPatch', 'uP', 'uP2', 'uBar', 'uSlat', 'uLeafN', 'uLeafA', 'uLeafB', 'uPlantRect', 'uPlantSh', 'uTexPerPx', 'uPlant'])
+    for (const n of ['uRes', 'uScale', 'uShade', 'uPatch', 'uP', 'uP2', 'uBar', 'uSlat', 'uLeafN', 'uLeafA', 'uLeafB'])
       this.u[n] = gl.getUniformLocation(p, n);
 
-    // The plant silhouette becomes a mipmapped texture: mip level ≈ blur radius.
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 512;
-      c.getContext('2d')!.drawImage(img, 0, 0, 256, 512);
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      this.tex = t;
-      this.texW = 256;
-    };
-    img.src = plantUrl;
   }
 
   set visible(v: boolean) {
@@ -182,15 +151,6 @@ export class GlLight {
     gl.uniform4fv(u.uLeafA, A);
     gl.uniform4fv(u.uLeafB, B);
 
-    const pl = L.plant;
-    const sh = r.plantShadow;
-    if (this.tex) gl.uniform4f(u.uPlantRect, pl.left, pl.top, pl.width, pl.height);
-    else gl.uniform4f(u.uPlantRect, -1e5, -1e5, 1, 1); // texture still loading: no plant shadow yet
-    gl.uniform4f(u.uPlantSh, sh.dx, sh.dy, sh.scale, this.tex ? sh.blur : 0);
-    gl.uniform1f(u.uTexPerPx, this.texW / pl.width);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.tex);
-    gl.uniform1i(u.uPlant, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }

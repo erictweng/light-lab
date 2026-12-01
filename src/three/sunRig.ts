@@ -53,13 +53,14 @@ export class SunRig {
   private exposure = 0.6;
 
   constructor(opts: { shadowExtent?: number; shadowMapSize?: number } = {}) {
-    const ext = opts.shadowExtent ?? 9;
+    const ext = opts.shadowExtent ?? 4.5; // just the room: smaller texels, crisper blinds
     const s = this.sun;
     s.castShadow = true;
     s.shadow.mapSize.set(opts.shadowMapSize ?? 2048, opts.shadowMapSize ?? 2048);
     Object.assign(s.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 80 });
-    s.shadow.bias = -0.0004;
-    s.shadow.normalBias = 0.02;
+    // Small biases: big ones push the shadow off contact edges and light leaks into corners.
+    s.shadow.bias = -0.0002;
+    s.shadow.normalBias = 0.004;
     s.shadow.radius = 3;
     this.sky.scale.setScalar(5000);
     this.sky.name = 'danville-sky';
@@ -114,13 +115,13 @@ export class SunRig {
     this.sun.position.copy(this.focus).addScaledVector(lightDir, 30);
     this.sun.target.position.copy(this.focus);
     this.sun.color = useMoon ? new THREE.Color(0x9fb4ff) : lerpColor(0xfff3e2, 0xff9a52, warmth);
-    this.sun.intensity = useMoon ? 0.35 * night : 4.2 * above * (1 - 0.35 * haze);
+    this.sun.intensity = useMoon ? 0.8 * night : 4.2 * above * (1 - 0.35 * haze);
 
     // Sky fill: blue by day, amber at golden hour, navy at night.
-    const skyCol = lerpColor(lerpColor(0x2a3866, 0xf3c9a8, smooth(-8, 0, e)), 0xc4d6f5, smooth(4, 20, e));
+    const skyCol = lerpColor(lerpColor(0x4a5c9a, 0xf3c9a8, smooth(-8, 0, e)), 0xc4d6f5, smooth(4, 20, e));
     this.hemi.color = skyCol;
-    this.hemi.groundColor = lerpColor(0x2a2a30, 0x9a8f80, day);
-    this.hemi.intensity = 0.45 + 1.9 * smooth(-10, 8, e); // light bouncing in from the sky and the street
+    this.hemi.groundColor = lerpColor(0x3a3c48, 0x9a9895, day); // bounce off the grey floor
+    this.hemi.intensity = 0.9 + 1.45 * smooth(-10, 8, e); // light bouncing in from the sky and the street
 
     // Sky dome (Preetham). It handles the colour of the light; we only tune the air.
     const u = this.sky.material.uniforms;
@@ -129,7 +130,7 @@ export class SunRig {
     u.rayleigh.value = 1 + 1.5 * warmth * day + 0.5 * night;
     u.mieCoefficient.value = 0.003 + 0.012 * haze;
 
-    // Fog = the same air between you and the skyline.
+    // Fog = the same air the sky is made of (thicker with haze).
     this.fog.color = lerpColor(lerpColor(0x0b0e18, 0xe9a774, smooth(-8, 1, e)), 0xc9d6e4, smooth(5, 25, e));
     this.fog.density = 0.002 + 0.02 * haze;
 

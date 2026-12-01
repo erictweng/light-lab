@@ -1,4 +1,4 @@
-/* Room wall study: a concrete city wall, an oak table on hairpin legs, a snake plant. */
+/* Window-light study: light only, on a bare off-white wall. */
 .rw-body { overflow: hidden; background: #1c1b1a; }
 .rw-scene { position: fixed; inset: 0; overflow: hidden; --shade: rgb(178 180 192); }
 .rw-wall {
@@ -6,30 +6,10 @@
   inset: 0;
   background:
     linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent 40%, rgb(0 0 0 / 0.05)),
-    url('/assets/concrete.svg') -60px -40px / 960px 480px,
     #ebe6de;
 }
 .rw-light { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; }
 .rw-light-css { overflow: hidden; }
-/* objects take the room's light through an SVG colour-matrix filter */
-.rw-objects { position: absolute; inset: 0; filter: url(#rw-tint); }
-.rw-objects > * { position: absolute; display: block; }
-.rw-table-top {
-  background: linear-gradient(to bottom, #b78655, #a8774a);
-  border-radius: 3px 3px 0 0;
-  clip-path: polygon(1.2% 0, 98.8% 0, 100% 100%, 0 100%);
-}
-.rw-table-slab {
-  background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent 18%, rgb(0 0 0 / 0.18)),
-    url('/assets/oak-grain.svg') 0 0 / 100% 100%;
-  border-radius: 0 0 3px 3px;
-  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.45);
-}
-.rw-under { background: radial-gradient(60% 100% at 50% 0, rgb(0 0 0 / 0.22), transparent 70%); }
-.rw-plant { filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.22)); }
-.rw-books { filter: drop-shadow(0 5px 3px rgb(0 0 0 / 0.2)); }
-
 /* ---------- UI over the scene ---------- */
 .rw-head { position: fixed; z-index: 2; top: 0; left: 0; padding: clamp(16px, 4vw, 36px); }
 .rw-head h1 { margin: 0; }
