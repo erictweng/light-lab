@@ -14,9 +14,17 @@
 - [x] Room-wall study: CSS + GLSL, toggle, frame time, knobs, How it works — agent
 - [x] Sunlight layer `/lib/sunlight.js` + demo `/sunlight/` — agent
 - [x] PR erictweng/eric-portfolio#1 (layer behind erictweng.com) — agent
-- [ ] Merge erictweng/eric-portfolio#1 — Eric
+- [x] Merge erictweng/eric-portfolio#1 — agent on Eric's go (live on www.erictweng.com)
 - [ ] Real-phone frame-time check — Eric
 - [x] docs/room-wall.md + docs/M1.md — agent
 
-## M2–M5
+## M2 — 3D stand-in room + sun (by Dec 22)
+- [x] Stand-in city room in three.js (shared SVG assets) — agent
+- [x] SunRig: sun light, sky, hemi fill, fog, exposure from one Date — agent
+- [x] Knobs: blind tilt, haze, sun path, window view — agent
+- [x] R3F wrapper + example; byte-identical frame vs plain three — agent
+- [x] docs/sun.md + docs/M2.md — agent
+- [ ] Real-phone frame-time check (room wall + sun) — Eric
+
+## M3–M5
 See SPEC.md milestones.
