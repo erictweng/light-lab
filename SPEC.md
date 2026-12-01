@@ -9,7 +9,7 @@ A lab of small light studies lit by the real sun over Danville, CA. Each study i
 
 - **Problem:** Eric wants to learn shaders and lighting for 2D and 3D. He also needs portfolio pieces that show it, plus reusable light for his own sites (erictweng.com, the Room portfolio).
 - **Differentiator:** sunlit.place fakes a sunlit wall in pure CSS. Light Lab builds each 2D effect twice (CSS and GLSL) and shows the frame time of each. The light follows Danville's real sun, so the room it shows is a live window into Eric's day.
-- **Success in 30 days:** the lab is live at `lab.erictweng.com` with the room-wall 2D study, the CSS sunlight runs behind content on erictweng.com, and the 3D sun study is underway.
+- **Success in 30 days:** the lab is live at https://light-lab-tan.vercel.app with the room-wall 2D study, the CSS sunlight runs behind content on erictweng.com, and the 3D sun study is underway.
 
 ## Goals / Non-goals
 **Goals**
@@ -31,7 +31,7 @@ A lab of small light studies lit by the real sun over Danville, CA. Each study i
 - Eric is the only author. Changes go through git and Vercel deploys.
 
 ## Core flows
-1. **Index:** a visitor opens `lab.erictweng.com`. The index is an off-white wall lit by the live Danville sun, with a label like "6:12 PM in Danville". Each study shows as a card.
+1. **Index:** a visitor opens https://light-lab-tan.vercel.app. The index is an off-white wall lit by the live Danville sun, with a label like "6:12 PM in Danville". Each study shows as a card.
 2. **Study page:** they open a study. The full-screen live demo starts at Danville's current time.
 3. **Scrub:** they drag the time slider. The light follows. It stays where they left it until they tap "Back to now", and a reload resets it to live.
 4. **Compare (2D):** they flip CSS ⇄ GLSL. The frame-time readout updates for the active version.
@@ -67,7 +67,7 @@ No database. Static data only:
 - Very wide or ultra-tall screens → the shadow rig scales to the viewport's long edge, so no bare edges show.
 
 ## Integrations & limits
-- **Hosting:** its own Vercel project at `lab.erictweng.com`. Fact checked 2026-12-01: erictweng.com is served by Vercel (redirects to www). The local `eric-portfolio` repo has a GitHub Pages workflow, so which repo deploys the live site still needs confirming before the "spaces" link and CSS layer go in.
+- **Hosting:** its own Vercel project `light-lab` at https://light-lab-tan.vercel.app (Eric kept the vercel.app URL). www.erictweng.com is the Vercel project `eric-portfolio` (repo erictweng/eric-portfolio, git-connected).
 - **Sun math:** the NOAA solar position equations, run in the browser. No API.
 - **Consumers:**
   - erictweng.com uses the CSS layer.
@@ -95,7 +95,7 @@ No database. Static data only:
   - ✔ Elevation and azimuth are within 0.5° of the NOAA calculator at 3 Danville times (sunrise, noon, an hour before sunset).
   - ✔ The label shows Danville time in another timezone (tested with TZ override).
   - ✔ The slider stays put until "Back to now", and a reload goes live.
-- **M1 — Room-wall 2D study + CSS layer (by Dec 15):** blinds and a plant on a wall, built in CSS and in GLSL, with the toggle, frame time, knobs, "How it works" and `docs/room-wall.md`. Also the CSS sunlight layer package, wired behind content on erictweng.com, and `lab.erictweng.com` live.
+- **M1 — Room-wall 2D study + CSS layer (by Dec 15):** blinds and a plant on a wall, built in CSS and in GLSL, with the toggle, frame time, knobs, "How it works" and `docs/room-wall.md`. Also the CSS sunlight layer package, wired behind content on erictweng.com.
   - ✔ Both versions match the sun at 4 set times (side-by-side screenshots).
   - ✔ Frame-time budget met on iPhone and desktop.
   - ✔ The host page's text contrast is unchanged and clicks pass through.
@@ -130,7 +130,7 @@ No database. Static data only:
 - Phone budget: 60 fps on iPhone, 30 floor on Android, auto step-down, still frame for reduced motion — Eric
 - Soft targets: shell + first study by Dec 15, all 3D by mid-January — Eric
 - CSS layer goes on erictweng.com first — Eric
-- Hosted on its own Vercel project at `lab.erictweng.com` — Eric
+- Hosted on its own Vercel project (custom domain later dropped, see below) — Eric
 - Lab look: quiet, sunlit-style off-white wall, mono labels, index lit live — Eric
 - v1 = 5 studies — Eric
 - Public repo with `docs/<study>.md` mental-model notes — Eric
