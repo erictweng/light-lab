@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400" width="200" height="400">
+  <defs>
+    <pattern id="band" width="14" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <rect width="14" height="9" fill="none"/>
+      <path d="M0,4 Q7,1 14,4" stroke="#8fa678" stroke-opacity=".35" stroke-width="1.6" fill="none"/>
+    </pattern>
+    <linearGradient id="pot" x1="0" x2="1">
+      <stop offset="0" stop-color="#8d8a85"/><stop offset=".35" stop-color="#b9b5ae"/>
+      <stop offset=".7" stop-color="#a5a19a"/><stop offset="1" stop-color="#7d7a75"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M42.0,300 Q21.0,220.0 30.0,80.0 Q89.4,210.0 90.0,300 Z" fill="#35503a" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M42.0,300 Q21.0,220.0 30.0,80.0 Q89.4,210.0 90.0,300 Z" fill="url(#band)"/>
+    <path d="M54.0,300 Q39.0,194.0 72.0,28.0 Q116.2,184.0 106.0,300 Z" fill="#3b5a3f" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M54.0,300 Q39.0,194.0 72.0,28.0 Q116.2,184.0 106.0,300 Z" fill="url(#band)"/>
+    <path d="M66.0,300 Q55.0,185.0 106.0,10.0 Q140.2,175.0 122.0,300 Z" fill="#2f4934" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M66.0,300 Q55.0,185.0 106.0,10.0 Q140.2,175.0 122.0,300 Z" fill="url(#band)"/>
+    <path d="M84.0,300 Q78.5,200.0 140.0,40.0 Q159.5,190.0 136.0,300 Z" fill="#40613f" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M84.0,300 Q78.5,200.0 140.0,40.0 Q159.5,190.0 136.0,300 Z" fill="url(#band)"/>
+    <path d="M100.0,300 Q101.5,233.0 178.0,106.0 Q178.9,223.0 148.0,300 Z" fill="#35503a" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M100.0,300 Q101.5,233.0 178.0,106.0 Q178.9,223.0 148.0,300 Z" fill="url(#band)"/>
+    <path d="M52.0,300 Q36.5,255.0 50.0,150.0 Q94.3,245.0 92.0,300 Z" fill="#3b5a3f" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M52.0,300 Q36.5,255.0 50.0,150.0 Q94.3,245.0 92.0,300 Z" fill="url(#band)"/>
+    <path d="M96.0,300 Q87.5,245.0 122.0,130.0 Q148.1,235.0 136.0,300 Z" fill="#2f4934" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M96.0,300 Q87.5,245.0 122.0,130.0 Q148.1,235.0 136.0,300 Z" fill="url(#band)"/>
+    <path d="M84.0,300 Q71.0,265.0 86.0,170.0 Q123.4,255.0 120.0,300 Z" fill="#40613f" stroke="#b9bf72" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M84.0,300 Q71.0,265.0 86.0,170.0 Q123.4,255.0 120.0,300 Z" fill="url(#band)"/>
+  </g>
+  <!-- concrete cylinder pot -->
+  <path d="M38,296 L162,296 L156,396 L44,396 Z" fill="url(#pot)"/>
+  <rect x="36" y="292" width="128" height="12" rx="2" fill="#c4c0b9"/>
+  <rect x="36" y="302" width="128" height="3" fill="#7f7b75" opacity=".5"/>
+  <g fill="#6f6c67" opacity=".35"><circle cx="70" cy="340" r="1.6"/><circle cx="122" cy="356" r="1.2"/><circle cx="98" cy="372" r="1.4"/><circle cx="140" cy="330" r="1"/><circle cx="58" cy="380" r="1.1"/></g>
+</svg>

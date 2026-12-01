@@ -8,7 +8,7 @@ export interface Study {
 }
 
 export const STUDIES: Study[] = [
-  { slug: 'room-wall', title: 'Room wall', kind: '2d', milestone: 'M1', status: 'soon', blurb: 'Blinds and a plant on a wall, in CSS and in GLSL.' },
+  { slug: 'room-wall', title: 'Room wall', kind: '2d', milestone: 'M1', status: 'live', blurb: 'A city wall, blinds, a street tree and a plant, in CSS and in GLSL.' },
   { slug: 'sun', title: 'Sun', kind: '3d', milestone: 'M2', status: 'soon', blurb: 'One sun drives sky, shadows and fog.' },
   { slug: 'cookie', title: 'Light cookie', kind: '3d', milestone: 'M3', status: 'soon', blurb: 'Blinds and leaves projected into a room.' },
   { slug: 'soft-shadows', title: 'Soft shadows + AO', kind: '3d', milestone: 'M4', status: 'soon', blurb: 'Contact gets darker, distance gets softer.' },

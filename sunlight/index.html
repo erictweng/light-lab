@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunlight layer demo · Light Lab</title>
+    <style>
+      :root { --bg: #ffffff; --text: #000000; --accent: #1e3a5f; }
+      :root.dark { --bg: #000000; --text: #ffffff; --accent: #f97316; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; transition: background-color .3s; }
+      main { max-width: 720px; margin: 0 auto; padding: 72px 24px 120px; }
+      h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
+      .accent { color: var(--accent); }
+      button, a.btn { font: inherit; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; }
+      code { font-size: 14px; }
+      .card { margin: 24px 0; padding: 20px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="accent">Light Lab · drop-in layer</p>
+      <h1>The Danville sun, behind any page.</h1>
+      <p>This page loads one script. The light patch, blinds and street-tree leaves sit behind the content, ignore clicks, and follow Danville's real sun. On a dark page the layer adds light; on a light page it adds shade.</p>
+      <p><button id="theme" type="button">Switch theme</button> <a class="btn" href="/studies/room-wall/">See the room wall</a></p>
+      <div class="card">
+        <p><b>Use it</b></p>
+        <code>&lt;script src="https://light-lab-tan.vercel.app/lib/sunlight.js" defer&gt;&lt;/script&gt;</code>
+        <p>Options: <code>data-intensity</code> (0–0.3, default 0.12), <code>data-tone</code> (auto | light | dark), <code>data-quality</code> (auto | low).</p>
+      </div>
+      <div class="card"><p>Text contrast stays at WCAG AA or better at every sun position: the layer can only move the background by the intensity cap. That's tested in <code>src/sunlight/contrast.test.ts</code>.</p></div>
+    </main>
+    <script>
+      document.getElementById('theme').onclick = () => document.documentElement.classList.toggle('dark');
+    </script>
+    <script src="/lib/sunlight.js" defer></script>
+  </body>
+</html>

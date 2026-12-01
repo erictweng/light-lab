@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build -c vite.lib.config.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:tz": "TZ=America/New_York vitest run && TZ=Asia/Tokyo vitest run && TZ=UTC vitest run",

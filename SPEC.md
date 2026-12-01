@@ -134,15 +134,16 @@ No database. Static data only:
 - Lab look: quiet, sunlit-style off-white wall, mono labels, index lit live — Eric
 - v1 = 5 studies — Eric
 - Public repo with `docs/<study>.md` mental-model notes — Eric
+- Stay on https://light-lab-tan.vercel.app; no `lab.erictweng.com` (2026-12-01) — Eric
+- Room-wall scene = a wooden table plus our own code-drawn assets with an urban look, instead of photos of his room (2026-12-01) — Eric
+- The sunlight layer blends screen on dark pages and multiply on light pages, with the background change capped at 0.12 so text stays AA — Decided by agent (erictweng.com is black, where multiply would do nothing)
 - No WebGL → CSS version; pause when hidden; moonlight at night — Decided by agent (no objection)
 - Non-goals list — Decided by agent (no objection)
 - Quality never steps back up mid-session — Decided by agent (avoids oscillation)
 - NOAA equations for the sun — Decided by agent (no API, accurate to well under 0.5°)
 
 ## Open questions / parked
-- **Photos of Eric's real window, blinds and plant** [parked]. Until they arrive, the agent draws generic ones in code. They get swapped in when the photos come.
-- Which repo deploys www.erictweng.com (Vercel), since local `eric-portfolio` targets GitHub Pages. This must be confirmed before M1's CSS layer and "spaces" link.
-- DNS for `lab.erictweng.com`: Eric adds the CNAME in Vercel or at his DNS host (needed by M1).
+- Resolved: the Vercel project `eric-portfolio` (repo erictweng/eric-portfolio, git-connected) serves www.erictweng.com. The live bundle hash matches the local build.
 
 ## Risks
 1. **The CSS blur stack on phones:** sunlit.place's many blurred divs are heavy. Mitigation: the quality attribute, step-down, and measuring on a real iPhone in M1.

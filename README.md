@@ -2,7 +2,7 @@
 
 Small light studies, lit by the real sun over Danville, CA. Each study is a live demo, a "how it works" page and a module other sites can import.
 
-Live: https://light-lab-tan.vercel.app (moves to `lab.erictweng.com` in M1). Spec: [SPEC.md](SPEC.md).
+Live: https://light-lab-tan.vercel.app · room wall: `/studies/room-wall/` · drop-in layer: `/sunlight/`. Spec: [SPEC.md](SPEC.md).
 
 ```bash
 npm install

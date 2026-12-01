@@ -3,20 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A city-room wall lit by the real Danville sun, built twice: in CSS and in a GLSL shader." />
     <title>Room wall · Light Lab</title>
   </head>
-  <body>
-    <div class="wall" aria-hidden="true">
-      <div class="patch"><div class="panes"></div></div>
+  <body class="rw-body">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="rw-tint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" /></filter>
+    </svg>
+
+    <div class="rw-scene" aria-hidden="true">
+      <div class="rw-wall"></div>
+      <div class="rw-light rw-light-css"></div>
+      <canvas class="rw-light rw-light-gl" hidden></canvas>
+      <div class="rw-objects">
+        <div class="rw-under"></div>
+        <img class="rw-leg rw-leg-l" src="/assets/hairpin-leg.svg" alt="" />
+        <img class="rw-leg rw-leg-r" src="/assets/hairpin-leg.svg" alt="" />
+        <div class="rw-table-top"></div>
+        <div class="rw-table-slab"></div>
+        <img class="rw-plant" src="/assets/plant.svg" alt="" />
+        <img class="rw-books" src="/assets/books-mug.svg" alt="" />
+      </div>
       <div class="grain"></div>
     </div>
-    <main class="page">
-      <header>
-        <p class="crumb"><a href="/">Light Lab</a> / 2D · M1</p>
-        <h1>Room wall</h1>
-        <p class="lede">Blinds and a plant on a wall, built twice: CSS and GLSL. Arrives in M1.</p>
-      </header>
-    </main>
+
+    <header class="rw-head">
+      <p class="crumb"><a href="/">Light Lab</a> / 2D · M1</p>
+      <h1>Room wall</h1>
+    </header>
+
+    <aside class="rw-panel">
+      <div class="rw-mode" role="group" aria-label="Renderer">
+        <button type="button" data-mode="css" aria-pressed="true">CSS</button>
+        <button type="button" data-mode="gl" aria-pressed="false">GLSL</button>
+      </div>
+      <p class="rw-meter" data-meter aria-live="off">…</p>
+      <details class="rw-knobs" open>
+        <summary>Knobs</summary>
+        <label>Blind tilt <output data-out="tilt"></output>
+          <input type="range" min="0" max="80" step="1" data-knob="tilt" /></label>
+        <label>Plant gap from wall <output data-out="plantGap"></output>
+          <input type="range" min="1" max="60" step="1" data-knob="plantGap" /></label>
+        <label>Softness <output data-out="softness"></output>
+          <input type="range" min="0.3" max="2.5" step="0.1" data-knob="softness" /></label>
+      </details>
+      <details class="rw-how">
+        <summary>How it works</summary>
+        <p><b>Blur = distance.</b> A shadow gets softer the further its caster is from the wall. The street tree outside is far away, so its leaves are blurry blobs. The plant on the table is close, so its shadow is crisp. Drag <i>Plant gap</i> and watch it soften and grow.</p>
+        <p><b>Multiply = paint.</b> The wall is drawn fully lit. The light layer is a "shade map" that multiplies it: shade colour where the sun is blocked, the sun's colour in the patch. Sunset is just a warmer patch colour.</p>
+        <p><b>Same rig, two renderers.</b> One function turns the Danville sun into numbers: patch position, skew, stretch, slat width, leaf positions, plant offset. <b>CSS</b> draws those as divs with <code>blur()</code>, and the browser's compositor does the work. <b>GLSL</b> computes every pixel in one shader. Each shape is a distance field, and blur becomes the width of the soft edge, which is cheap no matter how many layers there are.</p>
+        <p><b>The frame-time number</b> is the page's frame cadence (<code>requestAnimationFrame</code>). If it stays over 20 ms for 2 s, quality drops one step: fewer leaves, then no sway. It never steps back up, so it can't flicker.</p>
+        <p>The full write-up is <code>docs/room-wall.md</code> in the repo.</p>
+      </details>
+    </aside>
+
     <footer id="controls" class="controls"></footer>
     <script type="module" src="/src/roomWall.ts"></script>
   </body>

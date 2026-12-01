@@ -1,0 +1,76 @@
+/* Room wall study: a concrete city wall, an oak table on hairpin legs, a snake plant. */
+.rw-body { overflow: hidden; background: #1c1b1a; }
+.rw-scene { position: fixed; inset: 0; overflow: hidden; --shade: rgb(178 180 192); }
+.rw-wall {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent 40%, rgb(0 0 0 / 0.05)),
+    url('/assets/concrete.svg') -60px -40px / 960px 480px,
+    #ebe6de;
+}
+.rw-light { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; }
+.rw-light-css { overflow: hidden; }
+/* objects take the room's light through an SVG colour-matrix filter */
+.rw-objects { position: absolute; inset: 0; filter: url(#rw-tint); }
+.rw-objects > * { position: absolute; display: block; }
+.rw-table-top {
+  background: linear-gradient(to bottom, #b78655, #a8774a);
+  border-radius: 3px 3px 0 0;
+  clip-path: polygon(1.2% 0, 98.8% 0, 100% 100%, 0 100%);
+}
+.rw-table-slab {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent 18%, rgb(0 0 0 / 0.18)),
+    url('/assets/oak-grain.svg') 0 0 / 100% 100%;
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.45);
+}
+.rw-under { background: radial-gradient(60% 100% at 50% 0, rgb(0 0 0 / 0.22), transparent 70%); }
+.rw-plant { filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.22)); }
+.rw-books { filter: drop-shadow(0 5px 3px rgb(0 0 0 / 0.2)); }
+
+/* ---------- UI over the scene ---------- */
+.rw-head { position: fixed; z-index: 2; top: 0; left: 0; padding: clamp(16px, 4vw, 36px); }
+.rw-head h1 { margin: 0; }
+.rw-panel {
+  position: fixed;
+  z-index: 2;
+  top: clamp(12px, 3vw, 28px);
+  right: clamp(12px, 3vw, 28px);
+  width: min(300px, calc(100vw - 24px));
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #f4f1ec 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #2b2723;
+  font-size: 12px;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+}
+.rw-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 999px; background: rgb(0 0 0 / 0.07); }
+.rw-mode button {
+  font: inherit; min-height: 34px; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer;
+}
+.rw-mode button[aria-pressed='true'] { background: #2b2723; color: #f4f1ec; }
+.rw-mode button:disabled { opacity: 0.4; cursor: not-allowed; }
+.rw-meter { margin: 0; font-variant-numeric: tabular-nums; color: #5d564e; }
+.rw-panel summary { cursor: pointer; padding: 4px 0; }
+.rw-knobs label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-top: 8px; }
+.rw-knobs input { grid-column: 1 / -1; accent-color: #2b2723; min-height: 28px; }
+.rw-how p { line-height: 1.5; margin: 8px 0; }
+.rw-how code { font-size: 11px; }
+.rw-body .controls { background: linear-gradient(to top, rgb(20 19 18 / 0.55), transparent); color: #f6f3ee; }
+.rw-body .controls .sun-readout { color: #e3ddd4; }
+.rw-body .controls input[type='range'] { accent-color: #f6f3ee; }
+.rw-body .controls button { color: #f6f3ee; background: rgb(0 0 0 / 0.3); border-color: rgb(255 255 255 / 0.4); }
+.rw-body .rw-head { color: #2b2723; }
+html[data-phase='night'] .rw-body .rw-head { color: #ecebf4; }
+
+@media (max-width: 640px) {
+  .rw-panel { top: 92px; left: 12px; right: 12px; width: auto; max-height: 52vh; padding: 10px; gap: 6px; }
+  .rw-knobs:not([open]) + .rw-how { display: none; }
+}

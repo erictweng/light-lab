@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
         roomWall: resolve(import.meta.dirname, 'studies/room-wall/index.html'),
+        sunlight: resolve(import.meta.dirname, 'sunlight/index.html'),
       },
     },
   },

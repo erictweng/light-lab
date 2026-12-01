@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="3" seed="4"/>
+    <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.40  0 0 0 0.16 0"/></filter>
+  <filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0.4  0 0 0 0 0.38  0 0 0 0 0.35  0 0 0 0.10 0"/></filter>
+  <rect width="960" height="480" filter="url(#n)"/>
+  <rect width="960" height="480" filter="url(#f)"/>
+  <path d="M0,0.5 H960 M0.5,0 V480" stroke="#6e6a64" stroke-opacity=".16" stroke-width="1"/>
+  <path d="M0,1.5 H960 M1.5,0 V480" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/>
+  <g fill="#ffffff" fill-opacity=".2"><circle cx="121" cy="121.2" r="5.5"/><circle cx="841" cy="121.2" r="5.5"/><circle cx="121" cy="361.2" r="5.5"/><circle cx="841" cy="361.2" r="5.5"/></g>
+  <g fill="#7a756e" fill-opacity=".32"><circle cx="120" cy="120" r="5.5"/><circle cx="840" cy="120" r="5.5"/><circle cx="120" cy="360" r="5.5"/><circle cx="840" cy="360" r="5.5"/></g>
+</svg>
