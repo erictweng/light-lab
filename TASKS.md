@@ -26,5 +26,13 @@
 - [x] docs/sun.md + docs/M2.md — agent
 - [ ] Real-phone frame-time check (room wall + sun) — Eric
 
-## M3–M5
+## M3 — Light cookie (by Dec 31)
+- [x] Cookie projection (window + canopy planes) patched into MeshStandardMaterial — agent
+- [x] Physical penumbra: distance × tan(0.53°) → mip level — agent
+- [x] Sun-dependent slat width — agent
+- [x] Cookie vs Geometry toggle + GPU-synced bench — agent
+- [x] docs/cookie.md + docs/M3.md — agent
+- [ ] Merge the M3 PR — Eric
+
+## M4–M5
 See SPEC.md milestones.

@@ -1,2 +1,2 @@
 # Status
-2026-12-01: the lab is lighting only (Eric). All drawn assets were removed. The 2D study is now "Window light" on a bare wall, and the 3D sun study is a bare matte room with three grey test primitives. Live at https://light-lab-tan.vercel.app. The light-lab repo is still local only (refs/ squash needs Eric's OK). Next: M3 (light cookie), due Dec 31.
+M3 done (2026-12-01): the light cookie is live at https://light-lab-tan.vercel.app/studies/cookie/. It costs about 1.5–2.5× less per frame than geometry, with 49 vs ~200 draw calls. The repo is public at https://github.com/erictweng/light-lab (history squashed, refs/ never pushed). M3 is a PR for Eric to merge. Next: M4 (soft shadows + AO), due Jan 8.

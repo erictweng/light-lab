@@ -9,6 +9,11 @@ import * as THREE from 'three';
 
 export interface LightRoom {
   group: THREE.Group;
+  /** Shadow casters that make up the window's light shape (for cookie vs geometry). */
+  slats: THREE.Mesh[];
+  bars: THREE.Mesh[];
+  /** Every surface that receives light (for shader patches like the light cookie). */
+  receivers: THREE.MeshStandardMaterial[];
   /** Blind slat tilt in degrees (0 = open, 80 = nearly shut). */
   setTilt(deg: number): void;
   /** Where the camera should sit/look, in world space. */
@@ -20,6 +25,8 @@ export interface LightRoom {
 }
 
 export const ROOM = { W: 4.2, D: 4.6, H: 2.8 };
+/** Window opening in room-local metres: width, sill and head heights, plane z, blinds. */
+export const WINDOW = { width: 2.2, sill: 0.8, head: 2.4, z: -ROOM.D / 2, slats: 15, drop: 0.6, slatDepth: 0.05, bar: 0.045 };
 /** The window's outward normal points south-west (compass 225°). */
 export const WINDOW_AZIMUTH = 225;
 
@@ -59,7 +66,8 @@ export function buildLightRoom(): LightRoom {
   room.add(box(W + 2 * t, HH, t, wall, 0, H / 2, D / 2 + t / 2)); // back
 
   // Window wall at z = -D/2: opening 2.2 m wide, sill 0.8 m, head 2.4 m
-  const ox = 2.2, sill = 0.8, head = 2.4, wz = -D / 2 - t / 2;
+  const { width: ox, sill, head } = WINDOW;
+  const wz = -D / 2 - t / 2;
   const side = (W - ox) / 2;
   room.add(box(side + t, HH, t, wall, -W / 2 + side / 2 - t / 2, H / 2, wz));
   room.add(box(side + t, HH, t, wall, W / 2 - side / 2 + t / 2, H / 2, wz));
@@ -67,7 +75,8 @@ export function buildLightRoom(): LightRoom {
   room.add(box(ox, H - head + t, t, wall, 0, (head + H + t) / 2, wz));
 
   // Window grid: frame, two mullions, one transom (same layout as the 2D study)
-  const bar = 0.045, oh = head - sill, gz = -D / 2 - 0.05;
+  const bar = WINDOW.bar, oh = head - sill, gz = -D / 2 - 0.05;
+  const bars: THREE.Mesh[] = [];
   for (const [w, h, x, y] of [
     [ox, bar, 0, sill + bar / 2],
     [ox, bar, 0, head - bar / 2],
@@ -76,13 +85,16 @@ export function buildLightRoom(): LightRoom {
     [bar, oh, -ox / 6, (sill + head) / 2],
     [bar, oh, ox / 6, (sill + head) / 2],
     [ox, bar, 0, head - 0.32 * oh],
-  ] as const)
-    room.add(box(w, h, 0.05, steel, x, y, gz));
+  ] as const) {
+    const b = box(w, h, 0.05, steel, x, y, gz);
+    bars.push(b);
+    room.add(b);
+  }
 
   // Venetian blinds over the top 60% of the window (M3 swaps these for a light cookie)
   const slats: THREE.Mesh[] = [];
-  const n = 15, drop = oh * 0.6, pitch = drop / n;
-  const slatGeo = new THREE.BoxGeometry(ox - 0.08, 0.006, 0.05); // thicker than one shadow texel, or it sparkles
+  const n = WINDOW.slats, drop = oh * WINDOW.drop, pitch = drop / n;
+  const slatGeo = new THREE.BoxGeometry(ox - 0.08, 0.006, WINDOW.slatDepth); // thicker than one shadow texel, or it sparkles
   for (let i = 0; i < n; i++) {
     const s = new THREE.Mesh(slatGeo, slatMat);
     s.position.set(0, head - 0.06 - i * pitch, -D / 2 + 0.06);
@@ -90,8 +102,11 @@ export function buildLightRoom(): LightRoom {
     slats.push(s);
     room.add(s);
   }
-  room.add(box(ox - 0.04, 0.05, 0.07, slatMat, 0, head - 0.02, -D / 2 + 0.06));
-  room.add(box(ox - 0.06, 0.018, 0.055, slatMat, 0, head - 0.06 - n * pitch, -D / 2 + 0.06));
+  // Head and bottom rails count as blind parts (they're in the cookie too).
+  const headRail = box(ox - 0.04, 0.05, 0.07, slatMat, 0, head - 0.02, -D / 2 + 0.06);
+  const bottomRail = box(ox - 0.06, 0.018, 0.055, slatMat, 0, head - 0.06 - n * pitch, -D / 2 + 0.06);
+  slats.push(headRail, bottomRail);
+  room.add(headRail, bottomRail);
 
   // ---- three grey test primitives on the floor: shadow direction, softness, shading
   const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.32, 48, 32), grey);
@@ -113,9 +128,12 @@ export function buildLightRoom(): LightRoom {
 
   return {
     group: room,
+    slats,
+    bars,
+    receivers: [wall, floorMat, grey],
     setTilt(deg: number) {
       const r = THREE.MathUtils.degToRad(deg);
-      for (const s of slats) s.rotation.x = r;
+      for (const s of slats.slice(0, n)) s.rotation.x = r;
     },
     camera: { position: toWorld(-1.9, 1.55, -1.75), target: toWorld(1.1, 0.75, 1.4), fov: 70 },
     windowView: { position: toWorld(0.0, 1.25, -1.2), target: toWorld(0.0, 4.2, -14), fov: 70 },

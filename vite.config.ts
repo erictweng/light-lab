@@ -12,6 +12,7 @@ export default defineConfig({
         sunlight: resolve(import.meta.dirname, 'sunlight/index.html'),
         sun: resolve(import.meta.dirname, 'studies/sun/index.html'),
         sunR3f: resolve(import.meta.dirname, 'studies/sun/r3f.html'),
+        cookie: resolve(import.meta.dirname, 'studies/cookie/index.html'),
       },
     },
   },
