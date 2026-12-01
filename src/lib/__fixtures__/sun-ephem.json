@@ -1,0 +1,74 @@
+[
+  {
+    "label": "2026/12/1 sunrise",
+    "iso": "2026-12-01T15:04:33.732137Z",
+    "elevation": -0.2704,
+    "azimuth": 117.3504
+  },
+  {
+    "label": "2026/12/1 noon",
+    "iso": "2026-12-01T19:57:07.938561Z",
+    "elevation": 30.3094,
+    "azimuth": 180.0
+  },
+  {
+    "label": "2026/12/1 1h before sunset",
+    "iso": "2026-12-01T23:49:28.399893Z",
+    "elevation": 9.2212,
+    "azimuth": 232.8875
+  },
+  {
+    "label": "2026/6/21 sunrise",
+    "iso": "2026-06-21T12:45:59.086570Z",
+    "elevation": -0.2623,
+    "azimuth": 58.9686
+  },
+  {
+    "label": "2026/6/21 noon",
+    "iso": "2026-06-21T20:09:53.458030Z",
+    "elevation": 75.619,
+    "azimuth": 180.0
+  },
+  {
+    "label": "2026/6/21 1h before sunset",
+    "iso": "2026-06-22T02:33:47.313952Z",
+    "elevation": 9.7941,
+    "azimuth": 292.21
+  },
+  {
+    "label": "2026/3/20 sunrise",
+    "iso": "2026-03-20T14:10:57.124844Z",
+    "elevation": -0.2677,
+    "azimuth": 89.3241
+  },
+  {
+    "label": "2026/3/20 noon",
+    "iso": "2026-03-20T20:15:20.094321Z",
+    "elevation": 52.2797,
+    "azimuth": 180.0
+  },
+  {
+    "label": "2026/3/20 1h before sunset",
+    "iso": "2026-03-21T01:20:20.299623Z",
+    "elevation": 10.9941,
+    "azimuth": 261.6156
+  },
+  {
+    "label": "2026/9/23 sunrise",
+    "iso": "2026-09-23T13:56:34.026125Z",
+    "elevation": -0.2657,
+    "azimuth": 89.5985
+  },
+  {
+    "label": "2026/9/23 noon",
+    "iso": "2026-09-23T20:00:15.281973Z",
+    "elevation": 51.8664,
+    "azimuth": 180.0
+  },
+  {
+    "label": "2026/9/23 1h before sunset",
+    "iso": "2026-09-24T01:03:19.891169Z",
+    "elevation": 11.006,
+    "azimuth": 260.8503
+  }
+]

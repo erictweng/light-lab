@@ -1,0 +1,13 @@
+# Light Lab
+
+Small light studies, lit by the real sun over Danville, CA. Each study is a live demo, a "how it works" page and a module other sites can import.
+
+Live: https://light-lab-tan.vercel.app (moves to `lab.erictweng.com` in M1). Spec: [SPEC.md](SPEC.md).
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:4570
+npm test           # sun math vs PyEphem, Danville clock, slider behaviour
+npm run test:tz    # same tests as a visitor in New York, Tokyo and UTC
+npm run build
+```

@@ -1,0 +1,20 @@
+{
+  "name": "light-lab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:tz": "TZ=America/New_York vitest run && TZ=Asia/Tokyo vitest run && TZ=UTC vitest run",
+    "fixtures": "python3 scripts/sun_fixtures.py > src/lib/__fixtures__/sun-ephem.json"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "@types/node": "^24"
+  }
+}
