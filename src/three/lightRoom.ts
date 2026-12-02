@@ -14,6 +14,8 @@ export interface LightRoom {
   bars: THREE.Mesh[];
   /** Every surface that receives light (for shader patches like the light cookie). */
   receivers: THREE.MeshStandardMaterial[];
+  /** Every material in the room (for shadow and AO patches). */
+  materials: THREE.MeshStandardMaterial[];
   /** Blind slat tilt in degrees (0 = open, 80 = nearly shut). */
   setTilt(deg: number): void;
   /** Where the camera should sit/look, in world space. */
@@ -131,6 +133,7 @@ export function buildLightRoom(): LightRoom {
     slats,
     bars,
     receivers: [wall, floorMat, grey],
+    materials: [wall, floorMat, grey, steel, slatMat],
     setTilt(deg: number) {
       const r = THREE.MathUtils.degToRad(deg);
       for (const s of slats.slice(0, n)) s.rotation.x = r;

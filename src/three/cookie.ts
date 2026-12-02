@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { canopyLeaves, CANOPY, slatDuty, type Vec3 } from './cookieMath';
 import { WINDOW, type LightRoom } from './lightRoom';
+import { addShaderPatch, replaceOnce } from './shaderPatch';
 
 export interface CookieKnobs {
   tilt: number; // blind slat tilt, deg
@@ -23,6 +24,9 @@ export interface CookieKnobs {
 }
 
 const BLIND_W = 1024, BLIND_H = 768, LEAF_SIZE = 1024;
+/** Black margin (m) drawn around the opening, so the opening's own edge is blurred by distance too. */
+const MARGIN = 0.25;
+const COOKIE_W = WINDOW.width + 2 * MARGIN, COOKIE_H = WINDOW.head - WINDOW.sill + 2 * MARGIN;
 
 export class LightCookie {
   readonly blindsCanvas = document.createElement('canvas');
@@ -38,9 +42,9 @@ export class LightCookie {
     uCookieLeaves: { value: null as THREE.Texture | null },
     uRoomInv: { value: new THREE.Matrix4() },
     uLightLocal: { value: new THREE.Vector3(0, 1, -1) },
-    uWin: { value: new THREE.Vector4(WINDOW.width / 2, WINDOW.sill, WINDOW.head, WINDOW.z) },
+    uWin: { value: new THREE.Vector4(COOKIE_W / 2, WINDOW.sill - MARGIN, WINDOW.head + MARGIN, WINDOW.z) },
     uCanopy: { value: new THREE.Vector4(WINDOW.z - 6, CANOPY.halfWidth, CANOPY.bottom, CANOPY.height) },
-    uTexel: { value: new THREE.Vector2(WINDOW.width / BLIND_W, (2 * CANOPY.halfWidth) / LEAF_SIZE) },
+    uTexel: { value: new THREE.Vector2(COOKIE_W / BLIND_W, (2 * CANOPY.halfWidth) / LEAF_SIZE) },
     uPenumbra: { value: 0.0093 },
     uLeavesOn: { value: 1 },
     uSway: { value: 1 },
@@ -134,14 +138,17 @@ function makeTex(c: HTMLCanvasElement): THREE.CanvasTexture {
 function drawBlinds(c: HTMLCanvasElement, duty: number) {
   const g = c.getContext('2d')!;
   const W = c.width, H = c.height;
-  const mx = W / WINDOW.width, my = H / (WINDOW.head - WINDOW.sill);
-  g.fillStyle = '#fff';
+  const mx = W / COOKIE_W, my = H / COOKIE_H;
+  g.fillStyle = '#000'; // the wall around the opening
   g.fillRect(0, 0, W, H);
-  g.fillStyle = '#000';
   const bar = WINDOW.bar;
   const oh = WINDOW.head - WINDOW.sill;
-  // canvas y = 0 at the sill (texture v = 0 at the bottom after flipY).
-  const rect = (x0: number, y0: number, w: number, h: number) => g.fillRect(x0 * mx, H - (y0 + h) * my, w * mx, h * my);
+  // Opening-local metres (0,0 = sill-left corner); canvas is flipped (texture v = 0 at the bottom).
+  const rect = (x0: number, y0: number, w: number, h: number) =>
+    g.fillRect((x0 + MARGIN) * mx, H - (y0 + MARGIN + h) * my, w * mx, h * my);
+  g.fillStyle = '#fff';
+  rect(0, 0, WINDOW.width, oh);
+  g.fillStyle = '#000';
   rect(0, 0, WINDOW.width, bar);
   rect(0, oh - bar, WINDOW.width, bar);
   rect(0, 0, bar, oh);
@@ -199,7 +206,7 @@ float lightCookie() {
       float lod = log2(max(1.0, t * uPenumbra / uTexel.x));
       c *= textureLod(uCookieBlinds, uv, lod).r;
     } else {
-      // Outside the opening the ray hits the wall: no light. (Returning 1 here left a
+      // Beyond the drawn margin the ray hits the wall: no light. (Returning 1 here left a
       // thin lit seam between the frame and the shadow map's wall edge.)
       return 0.0;
     }
@@ -222,19 +229,21 @@ float lightCookie() {
 `;
 
 function patchMaterial(mat: THREE.MeshStandardMaterial, uniforms: LightCookie['uniforms']) {
-  mat.onBeforeCompile = (shader) => {
+  addShaderPatch(mat, 'cookie', (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vCookieWorld;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvCookieWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.vertexShader = replaceOnce(shader.vertexShader, '#include <common>', '#include <common>\nvarying vec3 vCookieWorld;', 'cookie varying');
+    shader.vertexShader = replaceOnce(
+      shader.vertexShader,
+      '#include <worldpos_vertex>',
+      '#include <worldpos_vertex>\nvCookieWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+      'cookie world pos',
+    );
     const begin = THREE.ShaderChunk.lights_fragment_begin;
     const dirStart = begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )');
     const call = begin.indexOf('RE_Direct( directLight', dirStart);
+    if (dirStart < 0 || call < 0) throw new Error('cookie: directional light loop not found');
     const patched = begin.slice(0, call) + 'directLight.color *= lightCookie();\n\t\t' + begin.slice(call);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + COOKIE_GLSL)
-      .replace('#include <lights_fragment_begin>', patched);
-  };
-  mat.customProgramCacheKey = () => 'light-cookie';
-  mat.needsUpdate = true;
+    shader.fragmentShader = replaceOnce(shader.fragmentShader, '#include <common>', '#include <common>\n' + COOKIE_GLSL, 'cookie glsl');
+    shader.fragmentShader = replaceOnce(shader.fragmentShader, '#include <lights_fragment_begin>', patched, 'cookie light loop');
+  });
 }

@@ -34,5 +34,13 @@
 - [x] docs/cookie.md + docs/M3.md — agent
 - [ ] Merge the M3 PR — Eric
 
-## M4–M5
+## M4 — Soft shadows + AO (by Jan 8)
+- [x] PCSS (blocker search, penumbra from gap × tan(0.53° × size), receiver-plane bias) — agent
+- [x] GTAO applied to indirect light only — agent
+- [x] Hard / fixed / PCSS toggle, sun size shared with the cookie — agent
+- [x] Shader-patch tests against three's real chunks — agent
+- [x] docs/soft-shadows.md + docs/M4.md — agent
+- [ ] Merge M3 then M4 PRs — Eric
+
+## M5
 See SPEC.md milestones.
