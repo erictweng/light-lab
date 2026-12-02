@@ -14,6 +14,7 @@ export default defineConfig({
         sunR3f: resolve(import.meta.dirname, 'studies/sun/r3f.html'),
         cookie: resolve(import.meta.dirname, 'studies/cookie/index.html'),
         softShadows: resolve(import.meta.dirname, 'studies/soft-shadows/index.html'),
+        godRays: resolve(import.meta.dirname, 'studies/god-rays/index.html'),
       },
     },
   },

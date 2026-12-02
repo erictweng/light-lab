@@ -176,7 +176,7 @@ function drawLeaves(c: HTMLCanvasElement, count: number) {
   }
 }
 
-const COOKIE_GLSL = /* glsl */ `
+export const COOKIE_GLSL_CORE = /* glsl */ `
 uniform float uCookieOn;
 uniform sampler2D uCookieBlinds;
 uniform sampler2D uCookieLeaves;
@@ -189,11 +189,9 @@ uniform float uPenumbra; // tan(sun angular diameter) x softness
 uniform float uLeavesOn;
 uniform float uSway;
 uniform float uTime;
-varying vec3 vCookieWorld;
-
-float lightCookie() {
+float lightCookieAt(vec3 world) {
   if (uCookieOn < 0.5) return 1.0;
-  vec3 p = (uRoomInv * vec4(vCookieWorld, 1.0)).xyz;
+  vec3 p = (uRoomInv * vec4(world, 1.0)).xyz;
   vec3 L = uLightLocal;
   if (L.z > -1e-4) return 1.0;
   float c = 1.0;
@@ -243,7 +241,7 @@ function patchMaterial(mat: THREE.MeshStandardMaterial, uniforms: LightCookie['u
     const call = begin.indexOf('RE_Direct( directLight', dirStart);
     if (dirStart < 0 || call < 0) throw new Error('cookie: directional light loop not found');
     const patched = begin.slice(0, call) + 'directLight.color *= lightCookie();\n\t\t' + begin.slice(call);
-    shader.fragmentShader = replaceOnce(shader.fragmentShader, '#include <common>', '#include <common>\n' + COOKIE_GLSL, 'cookie glsl');
+    shader.fragmentShader = replaceOnce(shader.fragmentShader, '#include <common>', '#include <common>\n' + COOKIE_GLSL_CORE + '\nvarying vec3 vCookieWorld;\nfloat lightCookie() { return lightCookieAt(vCookieWorld); }', 'cookie glsl');
     shader.fragmentShader = replaceOnce(shader.fragmentShader, '#include <lights_fragment_begin>', patched, 'cookie light loop');
   });
 }
