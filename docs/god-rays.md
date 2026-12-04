@@ -44,3 +44,11 @@ The difference is inside the run-to-run noise here, so treat it as roughly +0.1 
 
 ## How to recognise this next time
 If a beam should be visible, ask whether the medium between the light and the eye is being lit. Then reuse whatever already answers "is this point lit?" (shadow map, cookie) along the view ray, rather than faking it with a radial blur.
+
+## Defaults (after Eric's review)
+The first version was too strong: milky shafts flooded half the room. Now:
+- **Haze:** 25% (was 45%).
+- **Strength:** about half what it was.
+- **Soft knee:** `rays / (1 + 0.6·rays)`, so thick haze glows but can't flood the scene.
+- **Window:** the opening is plain, with no grid, blinds or leaves. It shows a blank off-white backdrop instead of the sky, so the study is only the shafts.
+  - Add `?window` to the URL to bring back the grid, blinds, leaves and sky.

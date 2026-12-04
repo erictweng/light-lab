@@ -42,6 +42,18 @@ type View = keyof typeof VIEWS;
 
 const cookie = new LightCookie(room);
 cookie.setMode('cookie');
+// Plain opening by default: no grid, blinds or leaves, and a blank backdrop instead
+// of the sky, so the study is just the shafts. ?window brings the window back.
+const showWindow = qs.has('window');
+if (!showWindow) {
+  for (const m of [...room.slats, ...room.bars]) {
+    m.visible = false;
+    m.castShadow = false;
+  }
+  cookie.uniforms.uCookieOn.value = 0; // nothing in the opening to stencil the light
+  rig.sky.visible = false;
+  scene.background = new THREE.Color(0xf4f1ec);
+}
 const soft = new SoftShadows(renderer, rig.sun, room.materials);
 const clip = new THREE.Box3().setFromObject(room.group).expandByScalar(0.2);
 const ao = new AmbientOcclusion(renderer, scene, camera, room.materials, clip);
@@ -50,7 +62,7 @@ const rays = new GodRays(renderer, scene, camera, rig.sun, cookie);
 const knobs = {
   view: (qs.get('view') as View) in VIEWS ? (qs.get('view') as View) : ('window' as View),
   on: qs.get('rays') !== '0',
-  haze: Number(qs.get('haze') ?? 0.45),
+  haze: Number(qs.get('haze') ?? 0.25),
   strength: Number(qs.get('strength') ?? 1),
   raysOnly: qs.has('raysonly'),
   sway: !qs.has('still'),

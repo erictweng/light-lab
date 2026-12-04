@@ -128,6 +128,7 @@ void main() {
     + texture2D(tRays, vUv + vec2(-0.4,  1.2) * uRaysTexel).rgb * 0.15
     + texture2D(tRays, vUv + vec2( 0.4, -1.2) * uRaysTexel).rgb * 0.15;
   vec3 rays = r * uSunColor * uStrength;
+  rays = rays / (1.0 + 0.6 * rays); // soft knee: thick haze glows, never floods the room
   vec3 col = uRaysOnly > 0.5 ? rays : texture2D(tScene, vUv).rgb + rays;
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
@@ -234,7 +235,7 @@ export class GodRays {
     const c = this.compMat.uniforms;
     (c.uSunColor.value as THREE.Color).copy(this.sun.color).multiplyScalar(this.sun.intensity);
     // Normalise so "strength 1" reads the same at any haze: the fade lives in godRayStrength.
-    c.uStrength.value = knobs.strength * 24 * (strength / scattering(knobs.haze));
+    c.uStrength.value = knobs.strength * 13 * (strength / scattering(knobs.haze));
     c.uRaysOnly.value = knobs.raysOnly ? 1 : 0;
     this.quad.material = this.compMat;
     this.renderer.setRenderTarget(null);

@@ -32,7 +32,7 @@
       <details class="rw-how">
         <summary>How it works</summary>
         <p><b>You see a beam because the air glows.</b> Dust and haze bounce a little sunlight toward your eye wherever a beam crosses them. Along each line of sight, the brightness adds up: <i>in the sun?</i> × <i>how hazy</i> × <i>how much heads your way</i> × <i>how much survives the trip</i>.</p>
-        <p><b>Marching.</b> For each pixel (at half resolution) the shader takes 32 steps from your eye to the first wall. At each step it asks "is this point in the sun?" using two things the lab already has: the shadow map (walls and shapes) and the M3 light cookie (bars, blinds, leaves). So the shafts carry the same stripes as the floor.</p>
+        <p><b>Marching.</b> For each pixel (at half resolution) the shader takes 32 steps from your eye to the first wall. At each step it asks "is this point in the sun?" using two things the lab already has: the shadow map (walls and shapes) and the M3 light cookie (bars, blinds, leaves). So the shafts carry the same stripes as the floor. Here the opening is plain (no grid or blinds) with a blank backdrop, so you see just the shafts; add <code>?window</code> to the URL to bring the window back.</p>
         <p><b>Looking into the light.</b> Haze scatters mostly forward, so the shafts are brightest when you look toward the window (the Henyey–Greenstein phase function). Switch the camera to see it.</p>
         <p><b>Fades.</b> The rays fade out as the sun reaches the horizon, and they scale with <i>Haze</i>: clean air shows faint shafts, smoky air thick ones.</p>
         <p><b>First to go.</b> If the frame time stays over budget, the rays are dropped before shadows or AO get any cheaper.</p>
