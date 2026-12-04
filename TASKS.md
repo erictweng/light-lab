@@ -42,5 +42,8 @@
 - [x] docs/soft-shadows.md + docs/M4.md — agent
 - [ ] Merge M3 then M4 PRs — Eric
 
-## M5
-See SPEC.md milestones.
+## M5 — God rays (by Jan 15)
+- [x] Raymarched in-scattering through shadow map + cookie, HG phase — agent
+- [x] Fade with elevation and haze; rays first to drop on budget — agent
+- [x] Spaces section on erictweng.com (eric-portfolio PR #2) — agent
+- [ ] Merge light-lab PRs #1 → #2 → #3, then eric-portfolio PR #2 — Eric
